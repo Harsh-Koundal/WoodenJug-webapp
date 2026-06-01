@@ -1,0 +1,29 @@
+{
+  "name": "woodenjug-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@sendgrid/mail": "^8.1.6",
+    "cloudinary": "^2.8.0",
+    "cors": "^2.8.5",
+    "crypto": "^1.0.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "i": "^0.3.7",
+    "mongoose": "^9.0.2",
+    "nodemailer": "^7.0.11",
+    "npm": "^11.7.0",
+    "pdfkit": "^0.17.2",
+    "razorpay": "^2.9.6",
+    "stripe": "^20.1.0"
+  }
+}

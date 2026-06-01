@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: woodenjug-mongodb
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: pass
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./woodenjug-backend
+    container_name: woodenjug-backend
+    restart: always
+    ports:
+      - "5020:5020"
+    environment:
+      NODE_ENV: production
+      PORT: 5020
+
+      DB_URI: mongodb+srv://aharsh3039_db_user:sumire009@cluster0.5hinvmu.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      FRONTEND_URL: https://woodenjug.com
+
+      # Stripe
+      STRIPE_SECRET_KEY: uiheuiawghulaewighijbfushgskfhuisgssjfhsgdfhsiudfiusg
+      STRIPE_WEBHOOK_SECRET: hfiuehgksjdhgusdhglsjfieuw3oi8ruu3wi3i5yu847th43uith347th34jthiut4htuiwy87thkweuhwthui37t
+
+      # Email (FIXED)
+      MAIL_USER: info@woodenjug.com
+      MAIL_PASS: vyec rwkk aqng zqth
+      ADMIN_MAIL: info@woodenjug.com
+
+      # Cloudinary
+      CLOUDINARY_CLOUD_NAME: kjkgshkd
+      CLOUDINARY_API_KEY: jsfhsjdhgs
+      CLOUDINARY_API_SECRET: ushdfisudhgiusjhfiofefwi48r3jkhri2h32th2htuy
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./woodenjug-client
+      args:
+        VITE_REACT_APP_BACKEND_BASEURL: https://api.woodenjug.com
+        STRIPE_PUBLIC_KEY: fjsdhfjkhsukdfhskdhfukshdgugdsgregiusf8iashfeasufsgdsgbjskajgu
+    container_name: woodenjug-frontend
+    restart: always
+    ports:
+      - "3020:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongodb_data:
